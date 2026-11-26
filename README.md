@@ -7,13 +7,13 @@
 
 <p>
   <a href="https://arsabra90.github.io/AutoHub-Releases/">
-    <img src="https://img.shields.io/badge/الموقع_الرسمي_والتحميل-AutoHub_Web-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" />
+    <img src="https://img.shields.io/badge/Website-AutoHub_Download-0ea5e9?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" />
   </a>
   <a href="https://github.com/arsabra90/AutoHub-Releases/releases">
-    <img src="https://img.shields.io/github/v/release/arsabra90/AutoHub-Releases?include_prereleases&style=for-the-badge&color=38bdf8&label=أحدث_إصدار" alt="Latest Release" />
+    <img src="https://img.shields.io/github/v/release/arsabra90/AutoHub-Releases?include_prereleases&style=for-the-badge&color=38bdf8&label=Latest%20Release" alt="Latest Release" />
   </a>
   <a href="https://github.com/arsabra90/AutoHub-Releases/releases">
-    <img src="https://img.shields.io/github/downloads/arsabra90/AutoHub-Releases/total?style=for-the-badge&color=10b981&label=التحميلات" alt="Downloads" />
+    <img src="https://img.shields.io/github/downloads/arsabra90/AutoHub-Releases/total?style=for-the-badge&color=10b981&label=Downloads" alt="Downloads" />
   </a>
   <img src="https://img.shields.io/badge/Android-9.0%2B_(API_28)-1e293b?style=for-the-badge&logo=android&logoColor=3ddc84" alt="Android 9+" />
 </p>
