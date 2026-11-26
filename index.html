@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoHub · أوتو هب — تلفزيون وأفلام ويوتيوب وصوتيات في تطبيق واحد</title>
+  <meta name="description" content="تطبيق AutoHub للبث المباشر والأفلام والمسلسلات ويوتيوب والأذان والأذكار على الهاتف والتلفزيون والسيارة." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060d18;
+      --surface: rgba(17, 29, 48, 0.68);
+      --border: rgba(148, 197, 255, 0.14);
+      --text: #f1f6fc;
+      --muted: #96abc6;
+      --accent: #38bdf8;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans Arabic", "Inter", -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(56, 189, 248, 0.24), transparent 70%),
+        radial-gradient(600px 380px at 85% 25%, rgba(14, 165, 233, 0.12), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; text-decoration: none; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      display: grid; place-items: center; box-shadow: 0 8px 24px rgba(56,189,248,0.32);
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .pill-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); border-radius: 999px; padding: 8px 16px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      backdrop-filter: blur(12px); transition: .15s;
+    }
+    .pill-btn:hover { border-color: var(--accent); background: rgba(56,189,248,0.14); }
+    .hero { text-align: center; padding: 72px 0 56px; position: relative; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.32);
+      color: var(--accent); padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 auto 16px; max-width: 780px;
+      font-size: clamp(30px, 5vw, 52px); line-height: 1.2; font-weight: 700;
+    }
+    .hero p {
+      margin: 0 auto 30px; max-width: 640px; color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: center; }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #041320; font-weight: 700; font-size: 16px;
+      padding: 14px 28px; border-radius: 999px; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      box-shadow: 0 12px 32px rgba(14,165,233,0.35); transition: transform .15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-weight: 600; font-size: 15px;
+      padding: 13px 24px; border-radius: 999px; backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .release-meta {
+      margin-top: 18px; color: var(--muted); font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;
+    }
+    section { padding: 36px 0; }
+    .sec-title { font-size: 24px; font-weight: 700; margin: 0 0 8px; }
+    .sec-sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; backdrop-filter: blur(16px);
+    }
+    .card-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(56,189,248,0.14); color: var(--accent);
+      display: grid; place-items: center; font-size: 20px; margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); padding: 10px 18px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #041320; border-color: var(--accent); }
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .steps li {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; font-size: 14.5px;
+    }
+    .step-num {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(56,189,248,0.18); color: var(--accent);
+      display: grid; place-items: center; font-weight: 700; font-size: 13px;
+    }
+    .notes-box { white-space: pre-wrap; color: var(--muted); font-size: 14px; max-height: 240px; overflow-y: auto; line-height: 1.7; }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0 40px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+      color: var(--muted); font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#041320" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="6 4 20 12 6 20 6 4" fill="#041320"/>
+        </svg>
+      </div>
+      <span>AutoHub · أوتو هب</span>
+    </div>
+    <div class="nav-actions">
+      <a href="#install" class="pill-btn" data-i18n="navInstall">دليل التثبيت</a>
+      <button id="langBtn" class="pill-btn">English</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="badge" id="versionBadge">جاري جلب أحدث إصدار...</div>
+    <h1 data-i18n="heroTitle">كل ما تشاهده وتسمعه في تطبيق واحد — على الهاتف والتلفزيون والسيارة</h1>
+    <p data-i18n="heroSub">قنوات البث المباشر (IPTV / Xtream)، الأفلام والمسلسلات، يوتيوب، الراديو، مواقيت الصلاة والأذان، وأصوات الخلفية بواجهة عربية موحّدة وتحديث هوائي تلقائي.</p>
+    <div class="cta-row">
+      <a id="downloadBtn" href="https://github.com/arsabra90/AutoHub-Releases/releases" class="btn-primary">
+        <span data-i18n="downloadCta">تحميل أحدث نسخة APK</span>
+      </a>
+      <a href="https://github.com/arsabra90/AutoHub-Releases/releases" target="_blank" rel="noopener" class="btn-secondary" data-i18n="allReleases">جميع الإصدارات على GitHub</a>
+    </div>
+    <div class="release-meta" id="releaseMeta">
+      <span>Android 9+ (minSdk 28)</span>
+      <span>•</span>
+      <span id="metaSize">—</span>
+      <span>•</span>
+      <span id="metaDate">—</span>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="sec-title" data-i18n="platformsTitle">منصة واحدة لثلاث شاشات</h2>
+    <p class="sec-sub" data-i18n="platformsSub">بياناتك ومفضلتك ومواضع المشاهدة تتزامن بسلاسة عبر أجهزتك.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <h3 data-i18n="pPhoneTitle">الهاتف (Android)</h3>
+        <p data-i18n="pPhoneDesc">واجهة زجاجية سريعة، مشغّل متقدم بصورة داخل صورة، ريموت Wi-Fi وبلوتوث للتحكم بالتلفزيون، وبطاقة مواقيت الصلاة والأذكار.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📺</div>
+        <h3 data-i18n="pTvTitle">التلفزيون (Google TV / Android TV)</h3>
+        <p data-i18n="pTvDesc">تجربة سينمائية مصممة للريموت، دليل برامج إلكتروني، معاينة حية للقنوات، مطابقة معدل الإطارات، ووضع أطفال محمي برمز سري.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚗</div>
+        <h3 data-i18n="pCarTitle">السيارة (Android Auto)</h3>
+        <p data-i18n="pCarDesc">وضع آمن للقيادة بالصوت فقط أثناء الحركة والفيديو عند التوقف، مع الراديو والقرآن وأصوات الخلفية والبحث الصوتي.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title" data-i18n="featuresTitle">أبرز المزايا</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-i18n="f1Title">IPTV و Xtream وملفات M3U</h3>
+        <p data-i18n="f1Desc">دعم قوائم متعددة، مجموعات مخصصة، بحث فوري بالعربية، مكتبة أفلام ومسلسلات مع متابعة الحلقات تلقائياً.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f2Title">مواقيت الصلاة والأذان والأذكار</h3>
+        <p data-i18n="f2Desc">يرتفع الأذان في وقته حتى والتطبيق مغلق مع مونتاج روحاني، وأذكار الصباح والمساء مقروءة ومسموعة.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f3Title">أصوات خلفية مدمجة بلا إنترنت</h3>
+        <p data-i18n="f3Desc">مطر، أمواج، نار، رياح، طيور ورعد تُولَّد مباشرة داخل التطبيق وتعمل وحدها أو في خلفية أي محتوى.</p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="f4Title">تحديث هوائي آمن وموقّع</h3>
+        <p data-i18n="f4Desc">يتحقق التطبيق من توقيع النسخة الجديدة تلقائياً ويثبّت التحديثات بضغطة واحدة مع الحفاظ على كل إعداداتك.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2 class="sec-title" data-i18n="installTitle">دليل التثبيت السريع</h2>
+    <p class="sec-sub" data-i18n="installSub">اختر جهازك واتبع الخطوات البسيطة التالية:</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="phone" data-i18n="tabPhone">الهاتف</button>
+      <button class="tab" data-tab="tv" data-i18n="tabTv">التلفزيون (Android TV)</button>
+      <button class="tab" data-tab="car" data-i18n="tabCar">السيارة (Android Auto)</button>
+    </div>
+    <div class="card">
+      <ol class="steps" id="installSteps"></ol>
+    </div>
+  </section>
+
+  <section id="changelogSec" style="display:none;">
+    <h2 class="sec-title" data-i18n="notesTitle">ما الجديد في آخر إصدار</h2>
+    <div class="card">
+      <div class="notes-box" id="releaseNotes"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr"></span> AutoHub — Apache-2.0</span>
+    <a href="https://github.com/arsabra90/AutoHub-Releases" target="_blank" rel="noopener">GitHub Releases</a>
+  </footer>
+</div>
+
+<script>
+const REPO = "arsabra90/AutoHub-Releases";
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const I18N = {
+  ar: {
+    dir: "rtl", langBtn: "English", navInstall: "دليل التثبيت",
+    heroTitle: "كل ما تشاهده وتسمعه في تطبيق واحد — على الهاتف والتلفزيون والسيارة",
+    heroSub: "قنوات البث المباشر (IPTV / Xtream)، الأفلام والمسلسلات، يوتيوب، الراديو، مواقيت الصلاة والأذان، وأصوات الخلفية بواجهة عربية موحّدة وتحديث هوائي تلقائي.",
+    downloadCta: "تحميل أحدث نسخة APK", allReleases: "جميع الإصدارات على GitHub",
+    platformsTitle: "منصة واحدة لثلاث شاشات", platformsSub: "بياناتك ومفضلتك ومواضع المشاهدة تتزامن بسلاسة عبر أجهزتك.",
+    pPhoneTitle: "الهاتف (Android)", pPhoneDesc: "واجهة زجاجية سريعة، مشغّل متقدم بصورة داخل صورة، ريموت Wi-Fi وبلوتوث للتحكم بالتلفزيون، وبطاقة مواقيت الصلاة والأذكار.",
+    pTvTitle: "التلفزيون (Google TV / Android TV)", pTvDesc: "تجربة سينمائية مصممة للريموت، دليل برامج إلكتروني، معاينة حية للقنوات، مطابقة معدل الإطارات، ووضع أطفال محمي برمز سري.",
+    pCarTitle: "السيارة (Android Auto)", pCarDesc: "وضع آمن للقيادة بالصوت فقط أثناء الحركة والفيديو عند التوقف، مع الراديو والقرآن وأصوات الخلفية والبحث الصوتي.",
+    featuresTitle: "أبرز المزايا",
+    f1Title: "IPTV و Xtream وملفات M3U", f1Desc: "دعم قوائم متعددة، مجموعات مخصصة، بحث فوري بالعربية، مكتبة أفلام ومسلسلات مع متابعة الحلقات تلقائياً.",
+    f2Title: "مواقيت الصلاة والأذان والأذكار", f2Desc: "يرتفع الأذان في وقته حتى والتطبيق مغلق مع مونتاج روحاني، وأذكار الصباح والمساء مقروءة ومسموعة.",
+    f3Title: "أصوات خلفية مدمجة بلا إنترنت", f3Desc: "مطر، أمواج، نار، رياح، طيور ورعد تُولَّد مباشرة داخل التطبيق وتعمل وحدها أو في خلفية أي محتوى.",
+    f4Title: "تحديث هوائي آمن وموقّع", f4Desc: "يتحقق التطبيق من توقيع النسخة الجديدة تلقائياً ويثبّت التحديثات بضغطة واحدة مع الحفاظ على كل إعداداتك.",
+    installTitle: "دليل التثبيت السريع", installSub: "اختر جهازك واتبع الخطوات البسيطة التالية:",
+    tabPhone: "الهاتف", tabTv: "التلفزيون (Android TV)", tabCar: "السيارة (Android Auto)",
+    notesTitle: "ما الجديد في آخر إصدار",
+    steps: {
+      phone: [
+        "اضغط زر «تحميل أحدث نسخة APK» في أعلى الصفحة.",
+        "افتح الملف بعد اكتمال التنزيل، واسمح بالتثبيت من هذا المصدر عند الطلب (مرة واحدة فقط).",
+        "بعد التثبيت سيتلقى التطبيق التحديثات تلقائياً من الإعدادات ← التحديثات."
+      ],
+      tv: [
+        "حمّل تطبيق Downloader على جهاز Google TV / Android TV أو انقل ملف APK عبر USB / Send Files to TV.",
+        "افتح رابط هذه الصفحة داخل Downloader واضغط زر التحميل المباشر.",
+        "اسمح بتثبيت التطبيقات من Downloader في إعدادات الأمان ثم ثبّت AutoHub وافتحه من صف التطبيقات."
+      ],
+      car: [
+        "ثبّت AutoHub على هاتفك الأندرويد أولاً.",
+        "افتح إعدادات Android Auto على الهاتف ← اضغط على رقم الإصدار 10 مرات لتفعيل خيارات المطوّرين.",
+        "من قائمة النقاط الثلاث أعلى اليسار افتح «إعدادات المطوّرين» وفعّل خيار «مصادر غير معروفة» (Unknown sources) ليظهر AutoHub على شاشة السيارة."
+      ]
+    }
+  },
+  en: {
+    dir: "ltr", langBtn: "العربية", navInstall: "Install Guide",
+    heroTitle: "Everything you watch & listen to — on Phone, TV & Car",
+    heroSub: "Live TV (IPTV / Xtream), Movies & Series, YouTube, Radio, Prayer Times & Adhan, and offline ambient sounds in one unified app with OTA updates.",
+    downloadCta: "Download Latest APK", allReleases: "All Releases on GitHub",
+    platformsTitle: "One Platform, Three Screens", platformsSub: "Your playlists, favorites, and resume points stay seamlessly in sync.",
+    pPhoneTitle: "Phone (Android)", pPhoneDesc: "Fast glass UI, PiP player, Wi-Fi & Bluetooth TV remote, and unified prayer & adhkar card.",
+    pTvTitle: "TV (Google TV / Android TV)", pTvDesc: "Cinematic 10-foot UI built for D-Pad remotes, EPG, live channel preview, frame-rate matching, and PIN-protected Kids mode.",
+    pCarTitle: "Car (Android Auto)", pCarDesc: "Safe audio-only mode while driving and video while parked, with radio, Quran, ambient sounds, and voice search.",
+    featuresTitle: "Key Features",
+    f1Title: "IPTV, Xtream & M3U", f1Desc: "Multi-playlist support, custom groups, instant Arabic/English search, and VOD library with auto-resume.",
+    f2Title: "Prayer Times, Adhan & Adhkar", f2Desc: "Exact on-time Adhan even when the app is closed, plus readable and playable Morning & Evening Adhkar.",
+    f3Title: "Offline Ambient Sounds", f3Desc: "Rain, waves, fire, wind, birds, and thunder synthesized locally with zero internet needed.",
+    f4Title: "Signed OTA Updates", f4Desc: "Verifies APK signing certificate automatically before one-tap in-app installation.",
+    installTitle: "Quick Install Guide", installSub: "Pick your platform and follow these steps:",
+    tabPhone: "Phone", tabTv: "TV (Android TV)", tabCar: "Car (Android Auto)",
+    notesTitle: "What's New in Latest Release",
+    steps: {
+      phone: [
+        "Tap “Download Latest APK” at the top of this page.",
+        "Open the downloaded APK and allow installing from this source when prompted (once).",
+        "Future updates arrive automatically inside Settings → Updates."
+      ],
+      tv: [
+        "Open Downloader on Android TV / Google TV (or transfer the APK via USB / Send Files to TV).",
+        "Visit this page in Downloader and click the direct APK download button.",
+        "Allow installing unknown apps for Downloader, install AutoHub, and launch it from your TV apps row."
+      ],
+      car: [
+        "Install AutoHub on your Android phone first.",
+        "Open Android Auto settings on your phone and tap the Version number 10 times to unlock Developer settings.",
+        "Open Developer settings from the top-right menu and enable “Unknown sources” so AutoHub appears on your car screen."
+      ]
+    }
+  }
+};
+
+let lang = "ar";
+let activeTab = "phone";
+
+function renderSteps() {
+  const ul = document.getElementById("installSteps");
+  ul.innerHTML = I18N[lang].steps[activeTab].map((s, i) =>
+    `<li><span class="step-num">${i + 1}</span><span>${s}</span></li>`
+  ).join("");
+}
+
+function applyLang() {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.getElementById("langBtn").textContent = t.langBtn;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (t[k]) el.textContent = t[k];
+  });
+  renderSteps();
+}
+
+document.getElementById("langBtn").addEventListener("click", () => {
+  lang = lang === "ar" ? "en" : "ar";
+  applyLang();
+});
+
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeTab = btn.getAttribute("data-tab");
+  renderSteps();
+}));
+
+applyLang();
+
+const apiUrl = "https://api.github.com/repos/" + REPO + "/releases?per_page=10";
+fetch(apiUrl)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(list => {
+    const rel = list.find(r => !r.draft && r.assets && r.assets.some(a => a.name.endsWith(".apk")));
+    if (!rel) return;
+    const apk = rel.assets.find(a => a.name.endsWith(".apk"));
+    const ver = (apk.name.match(/(\d+(?:\.\d+)+)/) || [rel.tag_name])[0];
+    document.getElementById("versionBadge").textContent = "AutoHub v" + ver;
+    document.getElementById("downloadBtn").href = apk.browser_download_url;
+    document.getElementById("metaSize").textContent = (apk.size / (1024 * 1024)).toFixed(1) + " MB";
+    if (rel.published_at) {
+      document.getElementById("metaDate").textContent = new Date(rel.published_at).toLocaleDateString("ar-SA", { year: "numeric", month: "short", day: "numeric" });
+    }
+    if (rel.body && rel.body.trim()) {
+      document.getElementById("releaseNotes").textContent = rel.body.trim();
+      document.getElementById("changelogSec").style.display = "block";
+    }
+  })
+  .catch(() => {
+    document.getElementById("versionBadge").textContent = "AutoHub · أحدث إصدار";
+  });
+</script>
+</body>
+</html>
